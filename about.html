@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>About — Movie Explorer</title>
+    <meta name="theme-color" content="#0c0c0e">
+    <meta name="description" content="Learn how Movie Explorer search, favorites, and lightweight browsing work.">
+    <link rel="manifest" href="manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
@@ -12,11 +15,16 @@
 <body>
 
 <header class="navbar">
-    <a href="index.html" class="logo">Movie Explorer</a>
-    <nav class="nav-links">
+    <div class="nav-brand">
+        <a href="index.html" class="logo">Movie Explorer</a>
+        <p class="logo-tag">Find your next watch in seconds</p>
+    </div>
+    <nav class="nav-links" aria-label="Primary navigation">
         <a href="index.html">Home</a>
         <a href="favorites.html">Favorites</a>
         <a href="about.html" class="active">About</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="contact.html">Contact</a>
     </nav>
     <button type="button" id="themeToggle" aria-label="Switch theme">☀</button>
 </header>
@@ -25,19 +33,27 @@
 <section class="hero about-block">
     <h1>What this is</h1>
     <p>
-        This is a small front-end page that talks to the OMDb API. You type in the search box,
-        it pulls matching titles, and you can stash ones you like in <strong>Favorites</strong>
-        using <code>localStorage</code> in the browser (so it survives refresh, but not a different device).
+        Movie Explorer is a lightweight movie discovery app built with HTML, CSS, and JavaScript.
+        It uses the OMDb API so you can quickly search titles and browse results by type.
     </p>
     <p>
-        Built with plain HTML, CSS, and JavaScript—no frameworks, no build step. Dark mode is
-        just a class on <code>&lt;body&gt;</code> plus a saved preference.
+        Favorites are saved in your browser using <code>localStorage</code>, so your list stays there
+        after refreshes on this device.
+    </p>
+    <p>
+        The site is intentionally simple: fast load, no heavy framework, and clean pages that work well
+        on both desktop and mobile.
     </p>
 </section>
 </main>
 
 <footer class="footer">
     <p>© 2026 Movie Explorer</p>
+    <div class="footer-links" aria-label="Social links">
+        <a class="footer-link" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a class="footer-link" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="footer-link" href="https://www.reddit.com" target="_blank" rel="noopener noreferrer">Reddit</a>
+    </div>
 </footer>
 
 <script src="script.js"></script>

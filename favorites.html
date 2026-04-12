@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Favorites — Movie Explorer</title>
+    <meta name="theme-color" content="#0c0c0e">
+    <meta name="description" content="Your saved Movie Explorer favorites stay available in this browser.">
+    <link rel="manifest" href="manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
@@ -12,11 +15,16 @@
 <body>
 
 <header class="navbar">
-    <a href="index.html" class="logo">Movie Explorer</a>
-    <nav class="nav-links">
+    <div class="nav-brand">
+        <a href="index.html" class="logo">Movie Explorer</a>
+        <p class="logo-tag">Find your next watch in seconds</p>
+    </div>
+    <nav class="nav-links" aria-label="Primary navigation">
         <a href="index.html">Home</a>
         <a href="favorites.html" class="active">Favorites</a>
         <a href="about.html">About</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="contact.html">Contact</a>
     </nav>
     <button type="button" id="themeToggle" aria-label="Switch theme">☀</button>
 </header>
@@ -38,6 +46,11 @@
 
 <footer class="footer">
     <p>© 2026 Movie Explorer</p>
+    <div class="footer-links" aria-label="Social links">
+        <a class="footer-link" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a class="footer-link" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="footer-link" href="https://www.reddit.com" target="_blank" rel="noopener noreferrer">Reddit</a>
+    </div>
 </footer>
 
 <script src="script.js"></script>

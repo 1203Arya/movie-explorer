@@ -4,76 +4,99 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Movie Explorer</title>
+    <meta name="theme-color" content="#0c0c0e">
+    <meta name="description" content="Search movies and shows, save favorites, and keep browsing even when you're offline.">
+    <link rel="manifest" href="manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="navbar">
-    <a href="index.html" class="logo">Movie Explorer</a>
-    <nav class="nav-links">
+    <div class="nav-brand">
+        <a href="index.html" class="logo">Movie Explorer</a>
+        <p class="logo-tag">Find your next watch in seconds</p>
+    </div>
+    <nav class="nav-links" aria-label="Primary navigation">
         <a href="index.html" class="active">Home</a>
         <a href="favorites.html">Favorites</a>
         <a href="about.html">About</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="contact.html">Contact</a>
     </nav>
     <button type="button" id="themeToggle" aria-label="Switch theme">☀</button>
 </header>
 
 <main class="page">
-<section class="hero">
-    <h1>Find something to watch</h1>
-    <p class="tagline">Type a title or keyword—results load every page from OMDb (up to 1000 per search).</p>
+    <section class="hero">
+        <h1>Search movies and shows</h1>
+        <p class="tagline">A simple search page with fast results, filters, and local favorites.</p>
 
-    <div class="search-row">
-        <label class="sr-only" for="searchInput">Search movies</label>
-        <input type="search" id="searchInput" placeholder="Try a title, actor, or word…" autocomplete="off">
-        <span class="search-hint" id="searchHint">Press enter or pause typing</span>
-    </div>
+        <div class="search-row">
+            <label class="sr-only" for="searchInput">Search for a movie or series</label>
+            <input id="searchInput" type="search" placeholder="Try Interstellar, Dune, Batman..." autocomplete="off">
+            <p class="search-hint">Results load as you type. If the main source is busy, backup sources are used automatically.</p>
+        </div>
 
-    <div class="controls">
-        <label class="control-label">
-            Type
-            <select id="filterType">
-                <option value="">All</option>
-                <option value="movie">Movies only</option>
-                <option value="series">Series only</option>
-            </select>
-        </label>
-        <label class="control-label">
-            Sort
-            <select id="sortBy">
-                <option value="">Default order</option>
-                <option value="year-asc">Year (oldest first)</option>
-                <option value="year-desc">Year (newest first)</option>
-                <option value="title-asc">Title A–Z</option>
-                <option value="title-desc">Title Z–A</option>
-            </select>
-        </label>
-    </div>
-</section>
+        <div class="controls" aria-label="Search controls">
+            <label class="control-label" for="filterType">
+                Type
+                <select id="filterType">
+                    <option value="">All</option>
+                    <option value="movie">Movies</option>
+                    <option value="series">Series</option>
+                </select>
+            </label>
 
-<div class="container">
-    <p class="results-bar" id="resultsBar" hidden></p>
-    <div class="grid-wrap">
-        <div class="search-loading" id="searchLoading" hidden aria-busy="false" role="status" aria-live="polite">
-            <div class="search-loading-panel">
-                <div class="spinner" role="presentation"></div>
-                <p class="search-loading-title" id="searchLoadingTitle">Fetching movies…</p>
-                <p class="search-loading-detail" id="searchLoadingDetail">This can take a few seconds if there are many results.</p>
-                <div class="loading-bar" role="progressbar" aria-valuetext="Loading">
-                    <div class="loading-bar-indeterminate"></div>
+            <label class="control-label" for="sortBy">
+                Sort
+                <select id="sortBy">
+                    <option value="">Default</option>
+                    <option value="year-desc">Newest first</option>
+                    <option value="year-asc">Oldest first</option>
+                    <option value="title-asc">Title A-Z</option>
+                    <option value="title-desc">Title Z-A</option>
+                </select>
+            </label>
+        </div>
+    </section>
+
+    <section class="container">
+        <p id="resultsBar" class="results-bar" hidden></p>
+
+        <div class="grid-wrap">
+            <div id="searchLoading" class="search-loading" hidden aria-live="polite" aria-busy="false">
+                <div class="search-loading-panel">
+                    <div class="spinner" aria-hidden="true"></div>
+                    <h2 id="searchLoadingTitle" class="search-loading-title">Fetching movies...</h2>
+                    <p id="searchLoadingDetail" class="search-loading-detail">Searching for matching titles.</p>
+                    <div class="loading-bar" aria-hidden="true">
+                        <div class="loading-bar-indeterminate"></div>
+                    </div>
                 </div>
             </div>
+
+            <div id="movieContainer" class="grid" role="list" aria-live="polite"></div>
+
+            <div id="paginationControls" class="pagination-controls" hidden>
+                <button type="button" id="loadMoreBtn" class="btn-secondary">Load more</button>
+                <p id="paginationSummary" class="pagination-summary"></p>
+            </div>
+
+            <div id="infiniteSentinel" class="infinite-sentinel" aria-hidden="true"></div>
         </div>
-        <div id="movieContainer" class="grid" role="list" aria-live="polite"></div>
-    </div>
-</div>
+    </section>
 </main>
 
 <footer class="footer">
     <p>© 2026 Movie Explorer</p>
+    <div class="footer-links" aria-label="Social links">
+        <a class="footer-link" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a class="footer-link" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="footer-link" href="https://www.reddit.com" target="_blank" rel="noopener noreferrer">Reddit</a>
+    </div>
 </footer>
 
 <script src="script.js"></script>

@@ -1,12 +1,12 @@
 # movie-explorer
 Movie Explorer Web App
-# 🎬 Movie Explorer App
+# Movie Explorer App
 
 ## 📌 Project Overview
 
 The Movie Explorer App is a web application that allows users to search and explore movies using a public API. It demonstrates the use of JavaScript, API integration, and interactive UI design.
 
-Users can search for movies, filter results, sort them based on different criteria, and mark their favorite movies for quick access.
+Users can search for movies, filter and sort results, save favorites, and keep browsing with pagination, infinite scroll, and offline-ready app support.
 
 ---
 
@@ -38,33 +38,46 @@ The API is used to fetch movie data such as:
 
 ## ✨ Features
 
-### 🔍 Search
+### Search
 
-* Search movies by title in real-time
+* Debounced real-time search to reduce unnecessary API calls
+* Search preferences are restored from Local Storage
 
-### 🎯 Filtering
+### Filtering
 
-* Filter movies based on type (movie, series, episode)
+* Filter movies based on type
 
-### ↕️ Sorting
+### Sorting
 
 * Sort movies by:
+* Year (ascending/descending)
+* Title (A-Z / Z-A)
 
-  * Year (ascending/descending)
-  * IMDb rating
+### Pagination and Infinite Scroll
 
-### ❤️ Favorites
+* Results are rendered in smaller batches for better performance
+* Infinite scroll automatically loads more titles as you reach the bottom
+* A manual "Load more" button remains available as a fallback
+
+### Favorites
 
 * Mark/unmark movies as favorites
 * Stored using Local Storage
 
-### 🌙 Dark Mode (Optional)
+### Dark Mode
 
 * Toggle between light and dark themes
 
-### ⏳ Loading Indicator
+### Loading Indicator
 
 * Displays a loading spinner while fetching data
+* Shows progress messaging for large multi-page searches
+
+### PWA Support
+
+* Includes a web app manifest
+* Registers a service worker for installability and offline app-shell caching
+* Gracefully handles offline API requests
 
 ---
 
@@ -75,6 +88,8 @@ The API is used to fetch movie data such as:
 * JavaScript (ES6)
 * Fetch API
 * Local Storage
+* Service Worker API
+* Web App Manifest
 
 ---
 
@@ -133,12 +148,12 @@ cd movie-explorer
 
 ---
 
-## 💡 Future Enhancements
+## Implementation Notes
 
-* Pagination for large results
-* Debounced search
-* Infinite scroll
-* Progressive Web App (PWA)
+* Search input uses debouncing
+* Repeated "Load more" actions are throttled
+* Favorites, theme, and search controls persist in Local Storage
+* API errors and offline states are handled with user-friendly fallback messages
 
 ---
 
@@ -151,4 +166,3 @@ This project helps in understanding core web development concepts including API 
 ## 📅 Submission Deadline
 
 10th April
-
