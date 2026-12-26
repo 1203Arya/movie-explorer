@@ -1,5 +1,3 @@
-const OMDB_KEY = "25d7fb19";
-
 const movieContainer = document.getElementById("movieContainer");
 const favContainer = document.getElementById("favoritesContainer");
 const searchInput = document.getElementById("searchInput");
@@ -442,14 +440,8 @@ function applyAll() {
 }
 
 async function fetchSearchPage(query, page) {
-    const url =
-        "https://www.omdbapi.com/?s=" +
-        encodeURIComponent(query) +
-        "&page=" +
-        page +
-        "&apikey=" +
-        OMDB_KEY;
-    const res = await fetch(url);
+    const res = await fetch("/api/search?s=" + encodeURIComponent(query) + "&page=" + page);
+    if (!res.ok) throw new Error("Search failed");
     return res.json();
 }
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = "movie-explorer-v1";
+const CACHE_NAME = "movie-explorer-v2";
 const APP_SHELL = [
     "./",
     "./index.html",
@@ -45,7 +45,7 @@ self.addEventListener("fetch", function (event) {
     const isHttp = requestUrl.protocol === "http:" || requestUrl.protocol === "https:";
     if (!isHttp) return;
 
-    if (requestUrl.origin === self.location.origin) {
+    if (requestUrl.origin === self.location.origin && !requestUrl.pathname.startsWith("/api/")) {
         event.respondWith(
             caches.match(event.request).then(function (cachedResponse) {
                 const networkFetch = fetch(event.request)
