@@ -119,7 +119,15 @@ git clone https://github.com/your-username/movie-explorer.git
 cd movie-explorer
 ```
 
-3. Open `index.html` in your browser
+3. Copy `.env.example` to `.env` and add your own OMDb API key as `OMDB_API_KEY`. Never commit `.env`.
+
+4. Run it with the Vercel CLI, which serves the page and the `/api/search` function:
+
+```
+npx vercel dev
+```
+
+When deploying, set `OMDB_API_KEY` in the Vercel project's environment variables.
 
 ---
 
